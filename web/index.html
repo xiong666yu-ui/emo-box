@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMO-BOX // 五感 AI 电子奶龙监护终端 (1:1 3D 原画 + 小奶音版)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Control Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">EMO-BOX 3D</span>
+      <span class="brand-title">五感 AI 电子奶龙 · 双板自动直连监护台</span>
+    </div>
+    <div class="top-controls">
+      <button id="btnToggle3D" class="btn btn-gta">🌴 进入 3D 开放世界 (GTA模式)</button>
+      <div id="pillWio" class="pill"><span class="dot"></span><span id="lblWio">头部 Wio: 自动扫描中...</span></div>
+      <div id="pillGrove" class="pill"><span class="dot"></span><span id="lblGrove">猫窝 Grove: 自动扫描中...</span></div>
+      <button id="btnConnect" class="btn btn-primary" title="后台已支持零点击自动直连；若需重连点此即可">⚡ 自动重连双板</button>
+      <button id="btnDisconnect" class="btn" title="烧录固件前点此释放串口占用">⏸ 释放串口(烧录用)</button>
+      <button id="btnRecal" class="btn">🎯 校准现场光噪</button>
+      <button id="btnVoice" class="btn">🔊 奶音: 开</button>
+      <button id="btnSettings" class="btn" style="border-color:#facc15;color:#fef08a;">🐉 奶龙原声 & AI 设置</button>
+    </div>
+  </header>
+
+  <!-- Main Exhibition Split Screen -->
+  <main class="main-grid">
+    <!-- Left Column: 1:1 3D Golden Bean Stage + Vitals + Live Sensors -->
+    <section class="panel">
+      <div class="stage-box">
+        <canvas id="petCanvas"></canvas>
+        <div class="stage-hud-top">
+          <div id="moodChip" class="mood-chip">😠 奶凶待机 (1:1 3D)</div>
+          <div class="persona-bar" title="按 Wio 顶部 C/B/A 三键也可物理切换性格！">
+            <button class="persona-btn active" data-persona="tsundere">😤 奶凶傲娇 [C键]</button>
+            <button class="persona-btn" data-persona="roast">💢 气鼓鼓护食 [B键]</button>
+            <button class="persona-btn" data-persona="crybaby">🥺 软糯哭包 [A键]</button>
+          </div>
+        </div>
+        <div class="stage-hud-bottom">
+          <span>3D眼珠随Wio倾斜/摇杆/鼠标实时转动 · 遮光摸头 · 手电筒墨镜 · 旋钮喂曲奇</span>
+          <span id="comboBadge"></span>
+        </div>
+      </div>
+
+      <!-- 4 Core Bio-Vitals -->
+      <div class="vitals-grid">
+        <div class="vital-card">
+          <div class="vital-head"><span>💛 心情 Mood</span><strong id="valMood">78%</strong></div>
+          <div class="vital-bar"><div id="barMood" class="vital-fill" style="width:78%;background:#facc15;"></div></div>
+        </div>
+        <div class="vital-card">
+          <div class="vital-head"><span>🍪 肚肚饱食度</span><strong id="valHunger">55%</strong></div>
+          <div class="vital-bar"><div id="barHunger" class="vital-fill" style="width:55%;background:#34d399;"></div></div>
+        </div>
+        <div class="vital-card">
+          <div class="vital-head"><span>✨ 亲密 Bond</span><strong id="valBond">40%</strong></div>
+          <div class="vital-bar"><div id="barBond" class="vital-fill" style="width:40%;background:#38bdf8;"></div></div>
+        </div>
+        <div class="vital-card">
+          <div class="vital-head"><span>💫 眩晕 Dizzy</span><strong id="valDizzy">0%</strong></div>
+          <div class="vital-bar"><div id="barDizzy" class="vital-fill" style="width:0%;background:#fb7185;"></div></div>
+        </div>
+      </div>
+
+      <!-- Live Dual-Board Sensor Strip -->
+      <div class="sensor-strip">
+        <div class="sensor-item"><span>☀️ Grove光感 / 基准</span><span id="senGroveLight" class="sensor-val">-- / --</span></div>
+        <div class="sensor-item"><span>🎤 Grove声浪 / 基准</span><span id="senGroveSound" class="sensor-val">-- / --</span></div>
+        <div class="sensor-item"><span>🥣 旋钮准备食量</span><span id="senPot" class="sensor-val">50%</span></div>
+        <div class="sensor-item"><span>🔦 Wio背光 / 基准</span><span id="senWioLight" class="sensor-val">-- / --</span></div>
+        <div class="sensor-item"><span>📢 Wio麦峰 / 基准</span><span id="senWioMic" class="sensor-val">-- / --</span></div>
+        <div class="sensor-item"><span>🌡️ 窝温湿 / 震动</span><span id="senEnv" class="sensor-val">24.0°C · 0.00g</span></div>
+      </div>
+    </section>
+
+    <!-- Right Column: AI Speech Translator + 9-Pose 3D Matrix + Live Log -->
+    <section class="panel">
+      <div class="speech-card">
+        <div class="speech-tags">
+          <span id="eventTag" class="event-tag">【奶龙苏醒 · 软糯小奶音已就绪】</span>
+          <span id="aiSourceTag" class="ai-source-tag">MILKY VOICE READY</span>
+        </div>
+        <div id="speechText" class="speech-text">
+          哼哼，我是圆滚滚的奶龙！肚肚打雷啦，还不快摸摸我脑袋，或者拧旋钮喂我吃小饼干嘛！
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);margin-top:8px;">
+          <span id="memoryHint">最近记忆：刚刚苏醒</span>
+          <span id="voiceBadge" style="color:#fde047;">当前声线：云端高拟真萌娃小奶音</span>
+        </div>
+      </div>
+
+      <!-- 9 1:1 3D Pose Preview & Hardware Simulation Buttons -->
+      <div class="quick-box">
+        <div class="quick-title">
+          <span>🎭 1:1 原画 3D 姿态库 & 免硬件模拟触发（点击同步驱动 Wio 彩屏 + Grove 底座！）</span>
+          <button id="btnTour" class="btn" style="padding:3px 9px;font-size:11.5px;">▶ 自动巡演</button>
+        </div>
+        <div class="mood-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom:8px;">
+          <button class="m-btn active" data-mood="grumpy">😠 奶凶待机 (动眼)</button>
+          <button class="m-btn" data-mood="happy">😆 HAPPY! 欢呼</button>
+          <button class="m-btn" data-mood="sad">🥺 SAD... 飙泪</button>
+          <button class="m-btn" data-mood="angry">💢 ANGRY!! 喷火</button>
+          <button class="m-btn" data-mood="surprised">😳 SURPRISED!</button>
+          <button class="m-btn" data-mood="sleepy">😪 SLEEPY 鼻涕泡</button>
+          <button class="m-btn" data-mood="playful">😜 PLAYFUL 吐舌</button>
+          <button class="m-btn" data-mood="cool">😎 COOL 墨镜</button>
+          <button class="m-btn" data-mood="eating">🍪 EATING 啃饼干</button>
+        </div>
+        <div class="mood-grid">
+          <button class="m-btn" data-sim="pat">👋 模拟摸头遮光</button>
+          <button class="m-btn" data-sim="sun">🔦 模拟手电筒强光</button>
+          <button class="m-btn" data-sim="shake">🫨 模拟摇晃/拍桌</button>
+          <button class="m-btn" data-sim="shout">📢 模拟河东狮吼</button>
+          <button class="m-btn" data-sim="feed">🍪 模拟定量投喂</button>
+          <button class="m-btn" data-sim="overfeed">🫃 模拟强行喂撑</button>
+          <button class="m-btn" data-sim="combo" style="grid-column: span 2; border-color:#fb7185; color:#fda4af;">⚡ 模拟「趁黑摇晃+大吼」复合暴击</button>
+        </div>
+      </div>
+
+      <!-- Live Multi-Sensory Event Stream -->
+      <div class="quick-title" style="margin-bottom:0;"><span>📡 实时五感与双板硬件指令流</span><button id="btnClearLog" class="btn" style="padding:2px 8px;font-size:11px;">清空</button></div>
+      <div id="logBox" class="log-box"></div>
+    </section>
+  </main>
+
+  <!-- GTA6 Vice City 3D Open World View (Toggled via Top Bar!) -->
+  <section id="gtaSection" class="gta-section">
+    <div id="gtaViewport" class="gta-viewport"></div>
+
+    <div class="gta-hud-tl">
+      <div id="gtaWeatherBadge" class="gta-weather-badge">🌅 VICE CITY · 迈阿密粉紫落日</div>
+      <div id="gtaToast" class="gta-toast">
+        🐉 推 Wio 摇杆（或按 WASD）控制 3D 奶龙奔跑！靠近粉色敞篷跑车按顶部 C 键上车飙车！
+      </div>
+    </div>
+
+    <div class="gta-hud-tr">
+      <div id="gtaStars" class="gta-stars">☆☆☆☆☆</div>
+      <div id="gtaCash" class="gta-cash">$ 0</div>
+    </div>
+
+    <div class="gta-hud-bl">
+      <canvas id="gtaRadar" class="gta-radar" width="148" height="148"></canvas>
+      <div id="gtaActionHint" class="gta-prompt">
+        🕹️ Wio摇杆: 移动/转向 ｜ 顶部C键/E: 上下跑车 ｜ 大吼/B键/F: 奶龙喷火 ｜ 遮光: 切霓虹夜景 ｜ Grove旋钮+按键: 空投消星曲奇
+      </div>
+    </div>
+
+    <div class="gta-hud-br">
+      <button id="btnGtaCar" class="btn btn-primary">🏎️ 上/下敞篷跑车 [C键/E]</button>
+      <button id="btnGtaFire" class="btn" style="border-color:#fb7185;color:#fda4af;">🔥 奶龙喷火大招 [大吼/B键]</button>
+      <button id="btnGtaCookie" class="btn" style="border-color:#facc15;color:#fde047;">🍪 空投大曲奇消星 [Grove键]</button>
+      <button id="btnGtaNight" class="btn" style="border-color:#38bdf8;color:#7dd3fc;">🌃 切换落日/霓虹夜/墨镜</button>
+    </div>
+  </section>
+
+  <!-- Bottom 8 Easter-Egg Achievement Cards -->
+  <footer class="achieve-dock">
+    <div class="achieve-header">
+      <span>🏆 现场试玩互动彩蛋图鉴（已解锁 <span id="achCount" style="color:var(--gold);">0</span> / 8）—— 集齐看看它有多少副面孔！</span>
+      <button id="btnResetAch" class="btn" style="padding:3px 10px;font-size:12px;">🔄 重置图鉴（下一位试玩玩家）</button>
+    </div>
+    <div id="achGrid" class="achieve-grid"></div>
+  </footer>
+
+  <!-- Voice & AI Settings Modal -->
+  <div id="modalSettings" class="modal-mask">
+    <div class="modal-card" style="width:540px;">
+      <h3 style="color:var(--gold);">🐉 奶龙原声复刻 & AI 大模型配置</h3>
+
+      <div style="background:#101726;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:13px;font-weight:800;color:#fde047;">① 1:1 奶龙原声复刻（Fish Audio 3.9万次调用冠军模型）</div>
+        <div class="field">
+          <label>Fish Audio API Key（<a href="https://fish.audio/zh-CN/app/api-keys/" target="_blank" style="color:#38bdf8;">点此用 Google 账号 20 秒登录领免费 Key</a>，填入即切换为 1:1 奶龙原声！）</label>
+          <input id="inpFishKey" type="password" placeholder="填入 Fish Audio API Key 开启真·奶龙原声（留空则用免登录云端小奶音）" />
+        </div>
+        <div class="field">
+          <label>Fish Audio 奶龙音色模型 ID（已自动预置全站最高人气「奶龙（效果最好的一个）」）</label>
+          <input id="inpFishRef" type="text" value="3d1cb00d75184099992ddbaf0fdd7387" />
+        </div>
+        <div class="field">
+          <label>免 Key 默认云端声线（未填 Fish Key 时自动使用，已彻底淘汰浏览器机械音）</label>
+          <select id="selVoicePreset" style="width:100%;background:#0d1320;border:1px solid var(--border);color:var(--text);padding:8px;border-radius:8px;font-size:13px;">
+            <option value="nailong_milky">🍼 憨萌奶凶小奶音（推荐 · 类奶龙软糯童声 +18Hz）</option>
+            <option value="singer_tw">🎵 甜美台湾独立女歌手声线（温柔空气感）</option>
+            <option value="singer_sweet">✨ 元气清亮少女声优声线（活泼清脆）</option>
+          </select>
+        </div>
+        <button id="btnTestVoice" class="btn" style="align-self:flex-start;border-color:#38bdf8;color:#7dd3fc;">🔊 立即试听当前奶龙声线</button>
+      </div>
+
+      <div style="background:#101726;border:1px solid #334155;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="font-size:13px;font-weight:800;color:#38bdf8;">② 在线 AI 大模型对话配置（DeepSeek / OpenAI 兼容）</div>
+        <div class="field">
+          <label>API Endpoint</label>
+          <input id="inpApiUrl" type="text" value="https://api.deepseek.com/chat/completions" />
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:8px;">
+          <div class="field">
+            <label>Model</label>
+            <input id="inpApiModel" type="text" value="deepseek-chat" />
+          </div>
+          <div class="field">
+            <label>API Key（留空用内置奶龙高能台词库）</label>
+            <input id="inpApiKey" type="password" placeholder="sk-..." />
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button id="btnCloseModal" class="btn">关闭</button>
+        <button id="btnSaveModal" class="btn btn-primary">保存并生效</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="nailong_3d_model.js?v=5"></script>
+  <script src="character.js?v=5"></script>
+  <script src="world3d.js?v=5"></script>
+  <script src="app.js?v=5"></script>
+</body>
+</html>

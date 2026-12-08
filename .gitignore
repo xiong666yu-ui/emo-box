@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# Environment & Local Secrets
+.env
+.env.*
+*.local
+
+# Arduino / Firmware Build & Local CLI Binaries
+build/
+*.bin
+*.elf
+*.hex
+*.eep
+*.map
+tools/arduino-cli/
+tools/cp210x/
+*.zip
+*.exe
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

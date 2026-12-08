@@ -1,0 +1,8 @@
+# Core Web & Dual-Serial Auto-Bridge + Neural TTS Server
+pyserial>=3.5
+edge-tts>=6.1.9
+
+# Optional (only needed if re-running tools/reconstruct_1to1_3d.py)
+# numpy>=1.24
+# opencv-python>=4.8
+# Pillow>=10.0
